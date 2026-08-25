@@ -1,140 +1,95 @@
-import { Card, CardContent } from "../../../../components/ui/card";
+import { Globe, Zap, MessageSquare, ArrowUpRight } from "lucide-react";
 
-const skillGroups = [
+const offerings = [
   {
-    title: "Languages",
-    rows: [
-      ["TypeScript", "Lua"],
-      ["Python", "JavaScript"],
-    ],
-    className: "col-start-1 row-start-1",
-    lineSrc: "/line-13.svg",
+    icon: Globe,
+    number: "01",
+    title: "AI Websites",
+    description:
+      "High-converting, lightning-fast web applications designed for immediate engagement and seamless automated backends.",
+    features: ["Lightning-fast performance", "Automated backend systems", "Conversion-optimized design"],
   },
   {
-    title: "Databases",
-    rows: [["SQLite", "PostgreSQL"], ["Mongo"]],
-    className: "col-start-2 row-start-1",
-    lineSrc: "/line-13-2.svg",
+    icon: Zap,
+    number: "02",
+    title: "24/7 Speed to Lead Response",
+    description:
+      "Automated immediate-response workflows (SMS, email, instant notifications) ensuring zero missed inbound leads.",
+    features: ["Instant SMS + email response", "Real-time lead notifications", "Zero missed opportunities"],
   },
   {
-    title: "Tools",
-    rows: [
-      ["VSCode", "Neovim", "Linux"],
-      ["Figma", "XFCE", "Arch"],
-      ["Git", "Font Awesome"],
-    ],
-    className: "col-start-3 row-start-1",
-    lineSrc: "/line-13.svg",
-  },
-  {
-    title: "Other",
-    rows: [
-      ["HTML", "CSS", "EJS", "SCSS"],
-      ["REST", "Jinja"],
-    ],
-    className: "col-start-2 row-start-2 mt-[29px]",
-    lineSrc: "/line-13-2.svg",
-  },
-  {
-    title: "Frameworks",
-    rows: [
-      ["React", "Vue"],
-      ["Disnake", "Discord.js"],
-      ["Flask", "Express.js"],
-    ],
-    className: "col-start-3 row-start-2 mt-[29px]",
-    lineSrc: "/line-13.svg",
+    icon: MessageSquare,
+    number: "03",
+    title: "Conversational Lead Intake Chatbots",
+    description:
+      "Custom-trained AI bots that qualify leads, handle inquiry routing, and automatically book calls onto your calendar 24/7.",
+    features: ["AI lead qualification", "Smart inquiry routing", "24/7 auto-booking"],
   },
 ];
-
-const dotGrid = Array.from({ length: 25 });
-
-const DotPattern = () => (
-  <div className="grid h-[63px] w-[63px] grid-cols-5 grid-rows-5 place-items-center">
-    {dotGrid.map((_, index) => (
-      <span
-        key={index}
-        aria-hidden="true"
-        className="h-1 w-1 rounded-sm bg-gray"
-      />
-    ))}
-  </div>
-);
 
 export const SkillsSection = (): JSX.Element => {
   return (
     <section
-      aria-labelledby="skills-heading"
-      className="mx-auto w-full max-w-[1024px] [font-family:'Fira_Code',Helvetica]"
+      id="offerings"
+      className="relative border-t border-zinc-900 bg-black px-6 py-24 lg:px-8 lg:py-32"
     >
-      <header className="flex w-full max-w-[391px] items-center gap-4">
-        <h2
-          id="skills-heading"
-          className="m-0 flex text-[32px] font-medium leading-[normal] tracking-[0]"
-        >
-          <span className="text-app-primary">#</span>
-          <span className="text-white">skills</span>
-        </h2>
-        <img
-          className="h-px min-w-0 flex-1"
-          alt="Line stroke"
-          src="/line-7--stroke-.svg"
-        />
-      </header>
-      <div className="mt-[54px] grid grid-cols-1 gap-12 lg:grid-cols-[377px_minmax(0,584px)] lg:gap-[63px]">
-        <div
-          aria-hidden="true"
-          className="relative h-[282px] w-full max-w-[349px]"
-        >
-          <div className="absolute left-0 top-[38px]">
-            <DotPattern />
-          </div>
-          <div className="absolute left-[177px] top-[143px]">
-            <DotPattern />
-          </div>
-          <div className="absolute left-[227px] top-0 h-[86px] w-[86px] border border-solid border-[#abb2bf]" />
-          <div className="absolute left-[297px] top-[193px] h-[52px] w-[52px] border border-solid border-[#abb2bf]" />
-          <img
-            className="absolute left-3.5 top-[169px] h-[114px] w-[114px]"
-            alt="Logo"
-            src="/logo.png"
-          />
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 flex items-center gap-4">
+          <h2 className="font-mono text-sm tracking-wider text-zinc-500">
+            // Core Offerings
+          </h2>
+          <div className="h-px flex-1 bg-zinc-900" />
         </div>
-        <div className="grid w-full grid-cols-1 items-start gap-x-4 gap-y-0 sm:grid-cols-[178px_178px_196px]">
-          {skillGroups.map((group) => (
-            <Card
-              key={group.title}
-              className={`w-full rounded-none border border-solid border-[#abb2bf] bg-transparent py-2 shadow-none ${group.className}`}
-            >
-              <CardContent className="p-0">
-                <h3 className="px-2 text-base font-semibold leading-[normal] tracking-[0] text-white">
-                  {group.title}
-                </h3>
-                <img
-                  className="mt-2 h-px w-full"
-                  alt="Line"
-                  src={group.lineSrc}
-                />
-                <div className="flex flex-col items-start gap-2 px-2 pt-2">
-                  {group.rows.map((row, rowIndex) => (
-                    <div
-                      key={`${group.title}-${rowIndex}`}
-                      className="flex flex-wrap items-start gap-x-2 gap-y-0"
-                    >
-                      {row.map((skill) => (
-                        <span
-                          key={skill}
-                          className="text-base font-normal leading-[normal] tracking-[0] text-gray"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  ))}
+
+        <h3 className="mb-16 max-w-2xl text-balance text-3xl font-semibold leading-tight text-zinc-100 sm:text-4xl">
+          Three pillars of automation that transform how your business operates.
+        </h3>
+
+        <div className="grid gap-px bg-zinc-900 md:grid-cols-3">
+          {offerings.map((offering) => {
+            const Icon = offering.icon;
+            return (
+              <div
+                key={offering.number}
+                className="group relative flex flex-col bg-black p-8 transition-colors hover:bg-zinc-950 lg:p-10"
+              >
+                <div className="mb-8 flex items-start justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center border border-zinc-800 transition-all group-hover:border-zinc-600 group-hover:shadow-[0_0_24px_rgba(255,255,255,0.06)]">
+                    <Icon className="h-6 w-6 text-zinc-300" />
+                  </div>
+                  <span className="font-mono text-sm text-zinc-700">
+                    {offering.number}
+                  </span>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
+
+                <h4 className="text-xl font-semibold text-zinc-100">
+                  {offering.title}
+                </h4>
+                <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                  {offering.description}
+                </p>
+
+                <ul className="mt-8 space-y-3 border-t border-zinc-900 pt-6">
+                  {offering.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-center gap-3 text-sm text-zinc-500"
+                    >
+                      <span className="font-mono text-xs text-zinc-700">
+                        //
+                      </span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex items-center gap-2 text-sm text-zinc-600 transition-colors group-hover:text-zinc-300">
+                  Learn more
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

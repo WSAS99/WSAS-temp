@@ -1,68 +1,82 @@
-import { Button } from "../../../../components/ui/button";
+import { Mail, Phone, Globe } from "lucide-react";
 
-const socialMedia = [
-  { name: "Github", src: "/github.svg" },
-  { name: "Figma", src: "/figma.svg" },
-  { name: "Discord", src: "/discord.svg" },
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Offerings", href: "#offerings" },
+  { label: "Case Studies", href: "#case-studies" },
+  { label: "Contact", href: "#contact" },
+];
+
+const contactInfo = [
+  { icon: Mail, value: "william@williamsandayautomation.com", href: "mailto:william@williamsandayautomation.com" },
+  { icon: Phone, value: "+679 2383 545", href: "tel:+6792383545" },
+  { icon: Globe, value: "www.williamsandayautomation.com", href: "https://www.williamsandayautomation.com" },
 ];
 
 export const FooterSection = (): JSX.Element => {
   return (
-    <footer className="flex w-full flex-col items-center gap-8 bg-transparent pb-8">
-      <img className="h-px w-full" alt="Line" src="/line-11.svg" />
-      <div className="flex w-full max-w-[1025px] flex-col items-center gap-12 px-6">
-        <div className="flex w-full flex-col items-start justify-between gap-10 sm:flex-row">
-          <address className="flex flex-col items-start gap-4 not-italic">
-            <div className="flex flex-wrap items-center gap-6">
-              <div className="inline-flex items-center gap-[9px]">
-                <span
-                  className="h-4 w-4 bg-[url(/union.svg)] bg-[100%_100%]"
-                  aria-hidden="true"
-                />
-                <span className="[font-family:'Fira_Code',Helvetica] text-base font-medium leading-[normal] tracking-[0] text-white">
-                  Elias
-                </span>
-              </div>
-              <a
-                className="[font-family:'Fira_Code',Helvetica] text-base font-normal leading-[normal] tracking-[0] text-gray transition-colors hover:text-white"
-                href="mailto:elias@elias-dev.ml"
-              >
-                elias@elias-dev.ml
-              </a>
+    <footer className="border-t border-zinc-900 bg-black px-6 py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 md:grid-cols-3">
+          <div className="flex flex-col">
+            <div className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-[0.2em] text-zinc-100">
+                WILLIAM SANDAY
+              </span>
+              <span className="mt-1 font-mono text-[10px] tracking-[0.15em] text-zinc-500">
+                // WS Automation Solutions
+              </span>
             </div>
-            <p className="[font-family:'Fira_Code',Helvetica] text-base font-normal leading-[normal] tracking-[0] text-white">
-              Web designer and front-end developer
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-zinc-500">
+              AI Automation Specialist building tailored end-to-end enterprise
+              workflows that scale.
             </p>
-          </address>
-          <section
-            className="flex flex-col items-start gap-3"
-            aria-labelledby="media-heading"
-          >
-            <h2
-              id="media-heading"
-              className="[font-family:'Fira_Code',Helvetica] text-2xl font-medium leading-[normal] tracking-[0] text-white"
-            >
-              Media
-            </h2>
-            <div className="flex items-center gap-2">
-              {socialMedia.map((social) => (
-                <Button
-                  key={social.name}
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 rounded-none p-0 hover:bg-transparent"
-                  aria-label={social.name}
+          </div>
+
+          <nav className="flex flex-col gap-3">
+            <h3 className="font-mono text-xs tracking-wider text-zinc-600">
+              // Navigation
+            </h3>
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-3">
+            <h3 className="font-mono text-xs tracking-wider text-zinc-600">
+              // Contact
+            </h3>
+            {contactInfo.map((info) => {
+              const Icon = info.icon;
+              return (
+                <a
+                  key={info.value}
+                  href={info.href}
+                  className="group flex items-center gap-3 text-sm text-zinc-400 transition-colors hover:text-zinc-100"
                 >
-                  <img className="h-8 w-8" alt="" src={social.src} />
-                </Button>
-              ))}
-            </div>
-          </section>
+                  <Icon className="h-4 w-4 text-zinc-600" />
+                  {info.value}
+                </a>
+              );
+            })}
+          </div>
         </div>
-        <p className="[font-family:'Fira_Code',Helvetica] text-base font-normal leading-[normal] tracking-[0] text-gray">
-          © Copyright 2022. Made by Elias
-        </p>
+
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 sm:flex-row">
+          <p className="font-mono text-xs text-zinc-600">
+            © {new Date().getFullYear()} WS Automation Solutions // All rights
+            reserved
+          </p>
+          <p className="font-mono text-xs text-zinc-700">
+            Built by William Sanday
+          </p>
+        </div>
       </div>
     </footer>
   );

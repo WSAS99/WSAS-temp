@@ -1,19 +1,13 @@
+@import url("https://fonts.googleapis.com/css?family=Fira+Code:600,500,400,700|Inter:400,500,600,700");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  .all-unset {
-    all: unset;
-  }
-}
-
-@import url("https://fonts.googleapis.com/css?family=Fira+Code:600,500,400,700");
-
 :root {
-  --app-background: rgba(40, 44, 51, 1);
-  --app-primary: rgba(199, 120, 221, 1);
-  --gray: rgba(171, 178, 191, 1);
+  --app-background: #000000;
+  --app-primary: #ffffff;
+  --gray: rgba(161, 161, 170, 1);
   --white: rgba(255, 255, 255, 1);
 }
 
@@ -48,22 +42,6 @@
 @keyframes spin {
   to {
     transform: rotate(1turn);
-  }
-}
-
-@keyframes image-glow {
-  0% {
-    opacity: 0;
-    animation-timing-function: cubic-bezier(0.74, 0.25, 0.76, 1);
-  }
-
-  10% {
-    opacity: 0.7;
-    animation-timing-function: cubic-bezier(0.12, 0.01, 0.08, 0.99);
-  }
-
-  to {
-    opacity: 0.4;
   }
 }
 
@@ -130,69 +108,36 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    --background: 0 0% 0%;
+    --foreground: 240 5% 96%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 4% 10%;
+    --muted-foreground: 240 5% 65%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 240 5% 96%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
 
-    --card: transparent;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 0%;
+    --card-foreground: 240 5% 96%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 240 4% 10%;
+    --secondary-foreground: 240 5% 96%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 210 40% 98%;
-
-    --ring: 215 20.2% 65.1%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
-
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
-
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
-
-    --popover: 224 71% 4%;
-    --popover-foreground: 215 20.2% 65.1%;
-
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-
-    --card: transparent;
-    --card-foreground: 213 31% 91%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 1.2%;
-
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
+    --accent: 240 4% 12%;
+    --accent-foreground: 240 5% 96%;
 
     --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 240 5% 96%;
 
-    --ring: 216 34% 17%;
+    --ring: 240 4% 20%;
 
-    --radius: 0.5rem;
+    --radius: 0;
   }
 }
 
@@ -203,8 +148,40 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: "Inter", system-ui, sans-serif;
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glow-sm {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+  }
+  .glow-md {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.06);
+  }
+  .glow-lg {
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.04);
+  }
+  .glow-hover:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .bg-radial-fade {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 70%
+    );
   }
 }

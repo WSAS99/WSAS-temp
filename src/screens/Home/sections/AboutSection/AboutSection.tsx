@@ -1,112 +1,98 @@
-import { Button } from "../../../../components/ui/button";
+import { Mail, Phone, Globe, ArrowRight } from "lucide-react";
 
-const aboutParagraphs = [
-  "Hello, i'm Elias!",
-  "I'm a self-taught front-end developer based in Kyiv, Ukraine. I can develop responsive websites from scratch and raise them into modern user-friendly web experiences.",
-  "Transforming my creativity and knowledge into a websites has been my passion for over a year. I have been helping various clients to establish their presence online. I always strive to learn about the newest technologies and frameworks.",
-];
-
-const dotMatrices = [
+const contactDetails = [
   {
-    className: "absolute left-0 top-[59px] h-[84px] w-[84px]",
-    columns: 5,
-    rows: 5,
+    icon: Mail,
+    label: "Email",
+    value: "william@williamsandayautomation.com",
   },
   {
-    className: "absolute left-[223px] top-[279px] h-14 w-[104px]",
-    columns: 5,
-    rows: 4,
+    icon: Phone,
+    label: "Mobile",
+    value: "+679 2383 545",
+  },
+  {
+    icon: Globe,
+    label: "Website",
+    value: "www.williamsandayautomation.com",
   },
 ];
-
-const DotMatrix = ({
-  className,
-  columns,
-  rows,
-}: {
-  className: string;
-  columns: number;
-  rows: number;
-}): JSX.Element => (
-  <div
-    aria-hidden="true"
-    className={`grid ${className}`}
-    style={{
-      gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-      gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
-    }}
-  >
-    {Array.from({ length: columns * rows }, (_, index) => (
-      <span
-        key={index}
-        className="place-self-center h-1 w-1 rounded-sm bg-gray"
-      />
-    ))}
-  </div>
-);
 
 export const AboutSection = (): JSX.Element => {
   return (
     <section
-      aria-labelledby="about-me-heading"
-      className="mx-auto w-full max-w-[1025px]"
+      id="about"
+      className="relative border-t border-zinc-900 bg-black px-6 py-24 lg:px-8 lg:py-32"
     >
-      <div className="grid gap-10 md:grid-cols-[minmax(0,517px)_minmax(0,343px)] md:justify-between md:gap-8">
-        <article className="flex min-w-0 flex-col gap-[27px]">
-          <header className="flex w-full max-w-[516px] items-center gap-4">
-            <h2
-              id="about-me-heading"
-              className="[font-family:'Fira_Code',Helvetica] text-[32px] font-medium leading-normal tracking-[0] text-white"
-            >
-              <span className="text-app-primary">#</span>
-              about-me
-            </h2>
-            <img
-              className="h-px min-w-0 flex-1"
-              alt=""
-              aria-hidden="true"
-              src="/line-7--stroke-.svg"
-            />
-          </header>
-          <div className="flex max-w-[515px] flex-col gap-[27px]">
-            <div className="[font-family:'Fira_Code',Helvetica] text-base font-normal leading-[26px] tracking-[0] text-gray">
-              {aboutParagraphs.map((paragraph) => (
-                <p key={paragraph} className="mb-[26px] last:mb-0">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-[37px] w-[148px] rounded-none border-[#c778dd] bg-transparent px-4 py-2 [font-family:'Fira_Code',Helvetica] text-base font-medium leading-normal tracking-[0] text-white hover:border-[#c778dd] hover:bg-[#c778dd]/10 hover:text-white"
-            >
-              Read more -&gt;
-            </Button>
-          </div>
-        </article>
-        <figure className="relative mx-auto h-[508px] w-[343px] max-w-full md:mx-0">
-          <img
-            className="absolute left-1 top-0 h-[507px] w-[339px] object-cover"
-            alt="Image"
-            src="/image.png"
-          />
-          {dotMatrices.map((matrix) => (
-            <DotMatrix
-              key={matrix.className}
-              className={matrix.className}
-              columns={matrix.columns}
-              rows={matrix.rows}
-            />
-          ))}
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 flex items-center gap-4">
+          <h2 className="font-mono text-sm tracking-wider text-zinc-500">
+            // About
+          </h2>
+          <div className="h-px flex-1 bg-zinc-900" />
+        </div>
 
-          <img
-            className="absolute bottom-0 left-12 h-px w-[271px]"
-            alt=""
-            aria-hidden="true"
-            src="/line-7--stroke-.svg"
-          />
-        </figure>
+        <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
+          <div className="flex flex-col justify-center">
+            <h3 className="text-balance text-3xl font-semibold leading-tight text-zinc-100 sm:text-4xl lg:text-5xl">
+              Elite AI Automation Specialist building tailored end-to-end
+              enterprise workflows.
+            </h3>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-zinc-400">
+              William Sanday partners with forward-thinking businesses to design
+              and deploy intelligent automation systems that eliminate manual
+              work, accelerate revenue, and scale operations without scaling
+              headcount. From AI-powered websites to conversational lead intake
+              and instant response pipelines, every solution is engineered for
+              measurable impact.
+            </p>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-500">
+              The focus is simple: build the automated infrastructure your
+              business needs to operate at full capacity — then keep it running
+              while you focus on growth.
+            </p>
+
+            <div className="mt-10 flex items-center gap-4">
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .querySelector("#contact")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="group inline-flex items-center gap-2 text-sm font-medium text-zinc-200 transition-colors hover:text-white"
+              >
+                Start a conversation
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-px border border-zinc-900 bg-zinc-900">
+            {contactDetails.map((detail) => {
+              const Icon = detail.icon;
+              return (
+                <div
+                  key={detail.label}
+                  className="group flex items-center gap-4 bg-black p-6 transition-colors hover:bg-zinc-950"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-zinc-800 transition-colors group-hover:border-zinc-600">
+                    <Icon className="h-5 w-5 text-zinc-400" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-mono text-xs tracking-wider text-zinc-600">
+                      {detail.label} //
+                    </div>
+                    <div className="mt-1 truncate text-sm text-zinc-300">
+                      {detail.value}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

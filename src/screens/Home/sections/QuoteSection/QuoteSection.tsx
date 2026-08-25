@@ -1,44 +1,27 @@
-import { Card, CardContent } from "../../../../components/ui/card";
-
-const quote = {
-  text: "With great power comes great electricity bill",
-  author: "- Dr. Who",
-};
-
 export const QuoteSection = (): JSX.Element => {
   return (
-    <section
-      aria-label="Quote"
-      className="flex w-full justify-center px-4 sm:px-8"
-    >
-      <div className="w-fit max-w-full">
-        <Card className="relative w-fit max-w-full rounded-none border border-solid border-[#abb2bf] bg-app-background shadow-none">
-          <CardContent className="p-8">
-            <blockquote className="relative m-0">
-              <img
-                className="absolute -top-3.5 left-[11px] h-[29px] w-[41px] bg-app-background"
-                alt="Frame"
-                src="/frame-49.svg"
-              />
-              <p className="[font-family:'Fira_Code',Helvetica] text-2xl font-medium leading-[normal] tracking-[0] text-white">
-                {quote.text}
-              </p>
-            </blockquote>
-          </CardContent>
-        </Card>
-        <footer className="flex justify-end">
-          <Card className="relative -mt-px rounded-none border border-solid border-[#abb2bf] bg-app-background shadow-none">
-            <CardContent className="p-4">
-              <img
-                className="absolute -top-3.5 right-[17px] h-[29px] w-[41px] bg-app-background"
-                alt="Frame"
-                src="/frame-49.svg"
-              />
-              <cite className="[font-family:'Fira_Code',Helvetica] text-2xl font-normal not-italic leading-[normal] tracking-[0] text-white">
-                {quote.author}
-              </cite>
-            </CardContent>
-          </Card>
+    <section className="relative border-t border-zinc-900 bg-black px-6 py-24 lg:px-8 lg:py-32">
+      <div className="mx-auto max-w-4xl text-center">
+        <div className="mb-12 flex items-center justify-center gap-4">
+          <div className="h-px w-16 bg-zinc-800" />
+          <span className="font-mono text-xs tracking-wider text-zinc-600">
+            // Principle
+          </span>
+          <div className="h-px w-16 bg-zinc-800" />
+        </div>
+
+        <blockquote className="text-balance text-2xl font-medium leading-relaxed text-zinc-200 sm:text-3xl lg:text-4xl lg:leading-relaxed">
+          Operational efficiency isn't about working harder — it's about
+          building systems that work for you. AI scales what's possible;
+          automation makes it inevitable.
+        </blockquote>
+
+        <footer className="mt-10 flex items-center justify-center gap-3">
+          <div className="h-px w-8 bg-zinc-800" />
+          <cite className="font-mono text-sm not-italic text-zinc-500">
+            William Sanday // AI Automation Specialist
+          </cite>
+          <div className="h-px w-8 bg-zinc-800" />
         </footer>
       </div>
     </section>
