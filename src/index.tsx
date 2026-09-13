@@ -8,4 +8,3 @@ createRoot(document.getElementById("app") as HTMLElement).render(
     <App />
   </StrictMode>,
 );
-

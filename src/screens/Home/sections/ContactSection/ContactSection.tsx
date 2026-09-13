@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Calendar, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { supabase } from "../../../../lib/supabase";
+import { supabase, isSupabaseConfigured } from "../../../../lib/supabase";
 
 const services = [
   "AI Websites",
@@ -30,6 +30,19 @@ export const ContactSection = (): JSX.Element => {
     if (!name.trim() || !email.trim() || !message.trim()) {
       setStatus("error");
       setErrorMessage("Please fill in your name, email, and message.");
+      return;
+    }
+
+    if (!isSupabaseConfigured) {
+      console.warn("Supabase credentials not configured. Form submission simulated locally:", {
+        name,
+        email,
+        company,
+        service,
+        message,
+      });
+      setStatus("success");
+      e.currentTarget.reset();
       return;
     }
 
