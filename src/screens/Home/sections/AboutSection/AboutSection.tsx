@@ -35,21 +35,23 @@ export const AboutSection = (): JSX.Element => {
         <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
           <div className="flex flex-col justify-center">
             <h3 className="text-balance text-3xl font-semibold leading-tight text-zinc-100 sm:text-4xl lg:text-5xl">
-              Elite AI Automation Specialist building tailored end-to-end
-              enterprise workflows.
+              AI Automation Specialist for Personal Injury & Legal Intake
             </h3>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-zinc-400">
-              William Sanday partners with forward-thinking businesses to design
-              and deploy intelligent automation systems that eliminate manual
-              work, accelerate revenue, and scale operations without scaling
-              headcount. From AI-powered websites to conversational lead intake
-              and instant response pipelines, every solution is engineered for
-              measurable impact.
+              William Sanday builds automated intake and lead response systems specifically
+              for personal injury and legal firms - systems designed to capture and qualify
+              potential clients before they call the next firm on the list.
+            </p>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400">
+              Right now that means working with a limited number of firms at a time. No account
+              managers, no junior staff, no handoffs. Every build goes through William directly,
+              start to finish.
             </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-500">
-              The focus is simple: build the automated infrastructure your
-              business needs to operate at full capacity — then keep it running
-              while you focus on growth.
+              William Sanday has an educational background in Law and Economics.
+              Every project starts with a focused intake audit and a low-risk prototype website,
+              learning how your specific firm operates before committing to a full build.
+              Based in Fiji, currently taking on a limited number of PI and legal firms.
             </p>
 
             <div className="mt-10 flex items-center gap-4">

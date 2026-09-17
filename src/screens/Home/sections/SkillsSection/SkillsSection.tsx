@@ -1,29 +1,41 @@
-import { Globe, Zap, MessageSquare, ArrowUpRight } from "lucide-react";
+import { Globe, Zap, MessageSquare } from "lucide-react";
 
 const offerings = [
   {
     icon: Globe,
     number: "01",
-    title: "AI Websites",
+    title: "Legal Intake Prototype Website",
     description:
-      "High-converting, lightning-fast web applications designed for immediate engagement and seamless automated backends.",
-    features: ["Lightning-fast performance", "Automated backend systems", "Conversion-optimized design"],
+      "A fast, no-obligation prototype of what your firm's intake experience could look like - built to show the approach before any commitment is made.",
+    features: [
+      "Built for speed and clarity",
+      "Designed around a single clear next step",
+      "Shows exactly how the system would work for your firm",
+    ],
   },
   {
     icon: Zap,
     number: "02",
-    title: "24/7 Speed to Lead Response",
+    title: "24/7 Speed-to-Lead Response",
     description:
-      "Automated immediate-response workflows (SMS, email, instant notifications) ensuring zero missed inbound leads.",
-    features: ["Instant SMS + email response", "Real-time lead notifications", "Zero missed opportunities"],
+      "Automated response workflows built so a new inquiry gets a reply the moment it comes in, day or night.",
+    features: [
+      "Instant SMS and email response",
+      "Real-time alerts to your team",
+      "Built to close the gap where leads usually go cold",
+    ],
   },
   {
     icon: MessageSquare,
     number: "03",
-    title: "Conversational Lead Intake Chatbots",
+    title: "Conversational Intake Assistant",
     description:
-      "Custom-trained AI bots that qualify leads, handle inquiry routing, and automatically book calls onto your calendar 24/7.",
-    features: ["AI lead qualification", "Smart inquiry routing", "24/7 auto-booking"],
+      "A trained AI chat assistant that asks the right qualifying questions, screens for basic fit, and books a call when there's a match.",
+    features: [
+      "Qualifies leads before they hit your calendar",
+      "Handles routine questions automatically",
+      "Books calls straight into your schedule",
+    ],
   },
 ];
 
@@ -82,11 +94,6 @@ export const SkillsSection = (): JSX.Element => {
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-8 flex items-center gap-2 text-sm text-zinc-600 transition-colors group-hover:text-zinc-300">
-                  Learn more
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
               </div>
             );
           })}

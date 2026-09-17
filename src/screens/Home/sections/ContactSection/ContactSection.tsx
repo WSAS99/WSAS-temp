@@ -3,10 +3,33 @@ import { Calendar, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react
 import { supabase, isSupabaseConfigured } from "../../../../lib/supabase";
 
 const services = [
-  "AI Websites",
-  "24/7 Speed to Lead Response",
-  "Conversational Lead Intake Chatbots",
-  "Full Automation Strategy",
+  "Legal Intake Prototype Website",
+  "24/7 Speed-to-Lead Response",
+  "Conversational Intake Assistant",
+  "Full Intake Strategy",
+];
+
+const faqs = [
+  {
+    question: "Am I talking to a real person right now?",
+    answer:
+      "No. This is an AI assistant, clearly identified as such. It handles initial screening and scheduling. A human (William) is available any time you ask.",
+  },
+  {
+    question: "What happens to my firm's information?",
+    answer:
+      "Nothing shared beyond what's needed to respond to your inquiry. No case data is used to train models or shared across other firms' systems.",
+  },
+  {
+    question: "Does the AI give legal advice?",
+    answer:
+      "No. It collects intake information and schedules consultations. It does not interpret law or evaluate case outcomes.",
+  },
+  {
+    question: "How fast can this actually go live?",
+    answer:
+      "The fastest path is the prototype build, followed by a focused build cycle once scope is confirmed on a call. Exact timing depends on what's being built.",
+  },
 ];
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -73,6 +96,36 @@ export const ContactSection = (): JSX.Element => {
       <div className="absolute inset-0 bg-radial-fade" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
+        {/* FAQ Block */}
+        <div className="mb-24">
+          <div className="mb-12 flex items-center gap-4">
+            <h2 className="font-mono text-sm tracking-wider text-zinc-500">
+              // FAQ
+            </h2>
+            <div className="h-px flex-1 bg-zinc-900" />
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {faqs.map((faq, index) => (
+              <div
+                key={faq.question}
+                className="border border-zinc-900 bg-zinc-950/50 p-6 sm:p-8"
+              >
+                <div className="mb-3 font-mono text-xs text-zinc-600">
+                  0{index + 1} //
+                </div>
+                <h4 className="text-base font-semibold text-zinc-100 sm:text-lg">
+                  {faq.question}
+                </h4>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Contact Form Header */}
         <div className="mb-16 flex items-center gap-4">
           <h2 className="font-mono text-sm tracking-wider text-zinc-500">
             // Contact
@@ -83,11 +136,11 @@ export const ContactSection = (): JSX.Element => {
         <div className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <div className="flex flex-col justify-center">
             <h3 className="text-balance text-3xl font-semibold leading-tight text-zinc-100 sm:text-4xl lg:text-5xl">
-              Book a call and start automating your business.
+              Talk to the Intake Assistant
             </h3>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-zinc-400">
-              Schedule a strategy session to map your automation pipeline,
-              identify bottlenecks, and deploy systems that scale.
+              Chat below for a quick mini audit of your current intake process.
+              If it's a fit, you'll get the option to book a call directly.
             </p>
 
             <div className="mt-10 space-y-px border border-zinc-900 bg-zinc-900">

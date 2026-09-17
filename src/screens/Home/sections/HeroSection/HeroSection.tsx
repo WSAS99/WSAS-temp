@@ -1,13 +1,8 @@
-import { ArrowRight, Calendar, Zap } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 
 export const HeroSection = (): JSX.Element => {
   const scrollToContact = () => {
     document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-  const scrollToOfferings = () => {
-    document
-      .querySelector("#offerings")
-      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -29,20 +24,19 @@ export const HeroSection = (): JSX.Element => {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
           <span className="font-mono text-xs tracking-wider text-zinc-400">
-            // Available for new automation projects
+            // Currently taking on a limited number of projects
           </span>
         </div>
 
         <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight text-zinc-100 sm:text-6xl lg:text-7xl">
-          Automate Your Business.
+          Speed to Lead for Personal Injury Firms.
           <br />
-          <span className="text-zinc-500">Scale Without Limits.</span>
+          <span className="text-zinc-500">Never Lose a Case to Slow Response Time.</span>
         </h1>
 
         <p className="mx-auto mt-8 max-w-2xl text-balance text-lg leading-relaxed text-zinc-400">
-          William Sanday delivers AI automation systems engineered for speed,
-          precision, and workflow efficiency — so your business runs at full
-          capacity, 24/7.
+          William Sanday builds AI intake and response systems for personal injury and legal
+          firms - so the moment a potential client reaches out, they get a reply, not a voicemail.
         </p>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -50,24 +44,23 @@ export const HeroSection = (): JSX.Element => {
             onClick={scrollToContact}
             className="group inline-flex w-full items-center justify-center gap-2 bg-zinc-100 px-8 py-4 text-base font-semibold text-black transition-all hover:bg-white hover:shadow-[0_0_32px_rgba(255,255,255,0.2)] sm:w-auto"
           >
-            <Calendar className="h-5 w-5" />
-            Book Call Now
+            Chat With the Intake Assistant
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </button>
           <button
-            onClick={scrollToOfferings}
+            onClick={scrollToContact}
             className="inline-flex w-full items-center justify-center gap-2 border border-zinc-700 px-8 py-4 text-base font-medium text-zinc-200 transition-all hover:border-zinc-500 hover:bg-zinc-900 sm:w-auto"
           >
-            <Zap className="h-5 w-5" />
-            Explore Solutions
+            <Calendar className="h-5 w-5" />
+            Book a Call
           </button>
         </div>
 
-        <div className="mt-20 flex items-center justify-center gap-12 border-t border-zinc-900 pt-8">
+        <div className="mt-20 flex flex-wrap items-center justify-center gap-8 sm:gap-12 border-t border-zinc-900 pt-8">
           {[
-            { value: "24/7", label: "Lead Response" },
-            { value: "3x", label: "Faster Workflows" },
-            { value: "100%", label: "Automated Backends" },
+            { value: "Speed to Lead", label: "Core Focus" },
+            { value: "PI & Legal", label: "Niche Focus" },
+            { value: "1:1", label: "Direct Access, No Account Managers" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-2xl font-bold text-zinc-100 sm:text-3xl">

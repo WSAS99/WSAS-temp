@@ -3,7 +3,7 @@ import { Mail, Phone, Globe } from "lucide-react";
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Offerings", href: "#offerings" },
-  { label: "Case Studies", href: "#case-studies" },
+  { label: "What This Solves", href: "#what-this-solves" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -28,8 +28,7 @@ export const FooterSection = (): JSX.Element => {
               </span>
             </div>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-zinc-500">
-              AI Automation Specialist building tailored end-to-end enterprise
-              workflows that scale.
+              AI intake and automation systems for personal injury and legal firms.
             </p>
           </div>
 

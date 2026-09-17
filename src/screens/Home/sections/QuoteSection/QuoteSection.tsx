@@ -11,15 +11,15 @@ export const QuoteSection = (): JSX.Element => {
         </div>
 
         <blockquote className="text-balance text-2xl font-medium leading-relaxed text-zinc-200 sm:text-3xl lg:text-4xl lg:leading-relaxed">
-          Operational efficiency isn't about working harder — it's about
-          building systems that work for you. AI scales what's possible;
-          automation makes it inevitable.
+          Speed to lead isn't a nice-to-have for PI firms, it's the difference between
+          winning the case and losing it to whoever called back first. Automation makes
+          that speed possible without adding headcount.
         </blockquote>
 
         <footer className="mt-10 flex items-center justify-center gap-3">
           <div className="h-px w-8 bg-zinc-800" />
           <cite className="font-mono text-sm not-italic text-zinc-500">
-            William Sanday // AI Automation Specialist
+            William Sanday // AI Automation Specialist, Personal Injury & Legal Intake
           </cite>
           <div className="h-px w-8 bg-zinc-800" />
         </footer>

@@ -4,7 +4,7 @@ import { Calendar, Menu, X } from "lucide-react";
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Offerings", href: "#offerings" },
-  { label: "Case Studies", href: "#case-studies" },
+  { label: "What This Solves", href: "#what-this-solves" },
   { label: "Contact", href: "#contact" },
 ];
 
