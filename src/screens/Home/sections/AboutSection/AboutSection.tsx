@@ -48,7 +48,6 @@ export const AboutSection = (): JSX.Element => {
               start to finish.
             </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-500">
-              William Sanday has an educational background in Law and Economics.
               Every project starts with a focused intake audit and a low-risk prototype website,
               learning how your specific firm operates before committing to a full build.
               Based in Fiji, currently taking on a limited number of PI and legal firms.
