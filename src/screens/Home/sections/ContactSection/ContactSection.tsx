@@ -1,35 +1,15 @@
 import { useState, type FormEvent } from "react";
-import { Calendar, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { supabase, isSupabaseConfigured } from "../../../../lib/supabase";
+import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from "lucide-react";
+import { isSupabaseConfigured, supabase } from "../../../../lib/supabase";
 
-const services = [
-  "Legal Intake Prototype Website",
-  "24/7 Speed-to-Lead Response",
-  "Conversational Intake Assistant",
-  "Full Intake Strategy",
-];
-
-const faqs = [
-  {
-    question: "Am I talking to a real person right now?",
-    answer:
-      "No. This is an AI assistant, clearly identified as such. It handles initial screening and scheduling. A human (William) is available any time you ask.",
-  },
-  {
-    question: "What happens to my firm's information?",
-    answer:
-      "Nothing shared beyond what's needed to respond to your inquiry. No case data is used to train models or shared across other firms' systems.",
-  },
-  {
-    question: "Does the AI give legal advice?",
-    answer:
-      "No. It collects intake information and schedules consultations. It does not interpret law or evaluate case outcomes.",
-  },
-  {
-    question: "How fast can this actually go live?",
-    answer:
-      "The fastest path is the prototype build, followed by a focused build cycle once scope is confirmed on a call. Exact timing depends on what's being built.",
-  },
+const helpOptions = [
+  "New website",
+  "Improve my existing website",
+  "More enquiries or bookings",
+  "CRM or lead management",
+  "Automate repetitive work",
+  "Chat or booking agent",
+  "Not sure yet",
 ];
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -40,19 +20,27 @@ export const ContactSection = (): JSX.Element => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus("loading");
     setErrorMessage("");
 
-    const formData = new FormData(e.currentTarget);
-    const name = (formData.get("name") as string) || "";
-    const email = (formData.get("email") as string) || "";
-    const company = (formData.get("company") as string) || "";
-    const service = (formData.get("service") as string) || "";
-    const message = (formData.get("message") as string) || "";
+    const formData = new FormData(form);
+    const name = ((formData.get("name") as string) || "").trim();
+    const email = ((formData.get("email") as string) || "").trim();
+    const company = ((formData.get("company") as string) || "").trim();
+    const service = ((formData.get("service") as string) || "").trim();
+    const message = ((formData.get("message") as string) || "").trim();
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    if (!name || !email || !message) {
       setStatus("error");
-      setErrorMessage("Please fill in your name, email, and message.");
+      setErrorMessage("Please fill in your name, email address, and message.");
+      return;
+    }
+
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailValid) {
+      setStatus("error");
+      setErrorMessage("Please enter a valid email address.");
       return;
     }
 
@@ -65,204 +53,194 @@ export const ContactSection = (): JSX.Element => {
         message,
       });
       setStatus("success");
-      e.currentTarget.reset();
+      form.reset();
       return;
     }
 
     const { error } = await supabase.from("contact_submissions").insert({
-      name: name.trim(),
-      email: email.trim(),
-      company: company.trim() || null,
+      name,
+      email,
+      company: company || null,
       service: service || null,
-      message: message.trim(),
+      message,
     });
 
     if (error) {
       setStatus("error");
-      setErrorMessage("Something went wrong sending your message. Please try again.");
+      setErrorMessage(
+        "Something went wrong sending your enquiry. Please try again or email william@williamsandayautomation.com directly."
+      );
       return;
     }
 
     setStatus("success");
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (
     <section
       id="contact"
-      className="relative border-t border-zinc-900 bg-black px-6 py-24 lg:px-8 lg:py-32"
+      className="relative scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      <div className="absolute inset-0 bg-grid opacity-20" aria-hidden="true" />
-      <div className="absolute inset-0 bg-radial-fade" aria-hidden="true" />
+      <div className="bg-grid absolute inset-0 opacity-20" aria-hidden="true" />
+      <div className="bg-radial-fade absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        {/* FAQ Block */}
-        <div className="mb-24">
-          <div className="mb-12 flex items-center gap-4">
-            <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-              // FAQ
-            </h2>
-            <div className="h-px flex-1 bg-zinc-900" />
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {faqs.map((faq, index) => (
-              <div
-                key={faq.question}
-                className="border border-zinc-900 bg-zinc-950/50 p-6 sm:p-8"
-              >
-                <div className="mb-3 font-mono text-xs text-zinc-600">
-                  0{index + 1} //
-                </div>
-                <h4 className="text-base font-semibold text-zinc-100 sm:text-lg">
-                  {faq.question}
-                </h4>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Contact Form Header */}
-        <div className="mb-16 flex items-center gap-4">
-          <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-            // Contact
-          </h2>
+        <div className="mb-10 flex items-center gap-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+            Contact
+          </span>
           <div className="h-px flex-1 bg-zinc-900" />
         </div>
 
-        <div className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div className="flex flex-col justify-center">
-            <h3 className="text-balance text-3xl font-semibold leading-tight text-zinc-100 sm:text-4xl lg:text-5xl">
-              Talk to the Intake Assistant
-            </h3>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-zinc-400">
-              Chat below for a quick mini audit of your current intake process.
-              If it's a fit, you'll get the option to book a call directly.
+            <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
+              Let’s improve the way your business gets enquiries.
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-zinc-300">
+              Tell me what your website or business process is struggling with. I’ll help
+              you identify the most useful next step.
             </p>
 
-            <div className="mt-10 space-y-px border border-zinc-900 bg-zinc-900">
+            <div className="mt-8 space-y-px border border-zinc-900 bg-zinc-900">
               <a
                 href="mailto:william@williamsandayautomation.com"
-                className="group flex items-center gap-4 bg-black p-5 transition-colors hover:bg-zinc-950"
+                className="group flex min-h-[64px] items-center gap-4 bg-black p-4 transition-colors hover:bg-zinc-950"
               >
-                <div className="flex h-10 w-10 items-center justify-center border border-zinc-800">
-                  <Send className="h-4 w-4 text-zinc-400" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-zinc-800 group-hover:border-zinc-600">
+                  <Mail className="h-4 w-4 text-zinc-300" aria-hidden="true" />
                 </div>
-                <div>
-                  <div className="font-mono text-xs text-zinc-600">Email //</div>
-                  <div className="text-sm text-zinc-300">
+                <div className="min-w-0">
+                  <div className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+                    Email
+                  </div>
+                  <div className="break-all text-sm text-zinc-200 group-hover:text-white">
                     william@williamsandayautomation.com
                   </div>
                 </div>
               </a>
+
               <a
                 href="tel:+6792383545"
-                className="group flex items-center gap-4 bg-black p-5 transition-colors hover:bg-zinc-950"
+                className="group flex min-h-[64px] items-center gap-4 bg-black p-4 transition-colors hover:bg-zinc-950"
               >
-                <div className="flex h-10 w-10 items-center justify-center border border-zinc-800">
-                  <Calendar className="h-4 w-4 text-zinc-400" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-zinc-800 group-hover:border-zinc-600">
+                  <Phone className="h-4 w-4 text-zinc-300" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-mono text-xs text-zinc-600">Mobile //</div>
-                  <div className="text-sm text-zinc-300">+679 2383 545</div>
+                  <div className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+                    Phone
+                  </div>
+                  <div className="text-sm text-zinc-200 group-hover:text-white">
+                    +679 2383 545
+                  </div>
                 </div>
               </a>
             </div>
           </div>
 
-          <div className="border border-zinc-900 bg-zinc-950/50 p-8 lg:p-10">
+          <div className="border border-zinc-800 bg-zinc-950/70 p-6 sm:p-8 lg:p-10">
             {status === "success" ? (
-              <div className="flex h-full flex-col items-center justify-center text-center">
-                <CheckCircle2 className="h-12 w-12 text-emerald-400" />
-                <h4 className="mt-6 text-xl font-semibold text-zinc-100">
-                  Message sent.
-                </h4>
-                <p className="mt-3 text-sm text-zinc-400">
-                  William will get back to you within 24 hours. For immediate
-                  scheduling, reach out directly via email or phone.
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex min-h-[340px] flex-col items-center justify-center text-center"
+              >
+                <CheckCircle2 className="h-12 w-12 text-emerald-400" aria-hidden="true" />
+                <h3 className="mt-5 text-xl font-semibold text-zinc-100">
+                  Enquiry sent.
+                </h3>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-300">
+                  Thanks for reaching out. William will review your message and reply
+                  directly. For urgent enquiries, call or email using the details beside
+                  this form.
                 </p>
                 <button
+                  type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-8 border border-zinc-700 px-6 py-2.5 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
+                  className="mt-7 inline-flex min-h-[44px] items-center justify-center border border-zinc-700 px-6 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
                 >
-                  Send another message
+                  Send another enquiry
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-                <div className="grid gap-6 sm:grid-cols-2">
+              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="name"
-                      className="font-mono text-xs text-zinc-500"
+                      className="text-sm font-medium text-zinc-200"
                     >
-                      Name //
+                      Name <span className="text-zinc-400">*</span>
                     </label>
                     <input
                       id="name"
                       name="name"
                       type="text"
                       required
-                      className="border-b border-zinc-800 bg-transparent pb-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-700 focus:border-zinc-500"
+                      autoComplete="name"
+                      className="min-h-[46px] border border-zinc-800 bg-black px-3.5 py-2.5 text-base text-zinc-100 placeholder:text-zinc-500 sm:text-sm"
                       placeholder="Your name"
                     />
                   </div>
+
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="email"
-                      className="font-mono text-xs text-zinc-500"
+                      className="text-sm font-medium text-zinc-200"
                     >
-                      Email //
+                      Email <span className="text-zinc-400">*</span>
                     </label>
                     <input
                       id="email"
                       name="email"
                       type="email"
                       required
-                      className="border-b border-zinc-800 bg-transparent pb-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-700 focus:border-zinc-500"
-                      placeholder="you@company.com"
+                      autoComplete="email"
+                      className="min-h-[46px] border border-zinc-800 bg-black px-3.5 py-2.5 text-base text-zinc-100 placeholder:text-zinc-500 sm:text-sm"
+                      placeholder="you@yourbusiness.com"
                     />
                   </div>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="company"
-                      className="font-mono text-xs text-zinc-500"
+                      className="text-sm font-medium text-zinc-200"
                     >
-                      Company //
+                      Business name
                     </label>
                     <input
                       id="company"
                       name="company"
                       type="text"
-                      className="border-b border-zinc-800 bg-transparent pb-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-700 focus:border-zinc-500"
-                      placeholder="Company name"
+                      autoComplete="organization"
+                      className="min-h-[46px] border border-zinc-800 bg-black px-3.5 py-2.5 text-base text-zinc-100 placeholder:text-zinc-500 sm:text-sm"
+                      placeholder="Your business name"
                     />
                   </div>
+
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="service"
-                      className="font-mono text-xs text-zinc-500"
+                      className="text-sm font-medium text-zinc-200"
                     >
-                      Service //
+                      What do you need help with?
                     </label>
                     <select
                       id="service"
                       name="service"
                       defaultValue=""
-                      className="border-b border-zinc-800 bg-transparent pb-3 text-sm text-zinc-100 outline-none transition-colors focus:border-zinc-500"
+                      className="min-h-[46px] border border-zinc-800 bg-black px-3.5 py-2.5 text-base text-zinc-100 sm:text-sm"
                     >
-                      <option value="" className="bg-zinc-950">
-                        Select a service
+                      <option value="" className="bg-zinc-950 text-zinc-400">
+                        Select an option
                       </option>
-                      {services.map((s) => (
-                        <option key={s} value={s} className="bg-zinc-950">
-                          {s}
+                      {helpOptions.map((option) => (
+                        <option key={option} value={option} className="bg-zinc-950 text-zinc-100">
+                          {option}
                         </option>
                       ))}
                     </select>
@@ -272,41 +250,44 @@ export const ContactSection = (): JSX.Element => {
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="message"
-                    className="font-mono text-xs text-zinc-500"
+                    className="text-sm font-medium text-zinc-200"
                   >
-                    Message //
+                    Message <span className="text-zinc-400">*</span>
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={4}
-                    className="border-b border-zinc-800 bg-transparent pb-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-700 focus:border-zinc-500"
-                    placeholder="Tell us about your automation needs..."
+                    className="border border-zinc-800 bg-black px-3.5 py-2.5 text-base text-zinc-100 placeholder:text-zinc-500 sm:text-sm"
+                    placeholder="Tell me a little about your business and what you would like to improve..."
                   />
                 </div>
 
                 {status === "error" && (
-                  <div className="flex items-center gap-2 border border-red-900/50 bg-red-950/30 px-4 py-3 text-sm text-red-300">
-                    <AlertCircle className="h-4 w-4 shrink-0" />
-                    {errorMessage}
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 border border-red-800 bg-red-950/60 px-4 py-3 text-sm text-red-200"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{errorMessage}</span>
                   </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="group inline-flex items-center justify-center gap-2 bg-zinc-100 px-8 py-4 text-sm font-semibold text-black transition-all hover:bg-white hover:shadow-[0_0_32px_rgba(255,255,255,0.2)] disabled:opacity-50"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-zinc-100 px-8 py-3.5 text-base font-semibold text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Sending...
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending Enquiry...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="h-4 w-4" />
-                      Send Message
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Send Enquiry</span>
                     </>
                   )}
                 </button>

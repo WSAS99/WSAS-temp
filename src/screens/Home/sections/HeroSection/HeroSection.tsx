@@ -1,74 +1,73 @@
 import { ArrowRight, Calendar } from "lucide-react";
 
-export const HeroSection = (): JSX.Element => {
-  const scrollToContact = () => {
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-  };
+const highlights = [
+  {
+    title: "Website-First",
+    detail: "Built around one clear action for your customers",
+  },
+  {
+    title: "Optional Automation",
+    detail: "Add follow-up, CRM, and workflows as you grow",
+  },
+  {
+    title: "Direct 1:1 Work",
+    detail: "Work directly with the builder from start to finish",
+  },
+];
 
+export const HeroSection = (): JSX.Element => {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-6 pt-24 lg:px-8">
-      <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-      <div
-        className="absolute inset-0 bg-radial-fade"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.03] blur-3xl"
-        aria-hidden="true"
-      />
+    <section
+      id="home"
+      className="relative flex min-h-[calc(100svh-1rem)] items-center justify-center overflow-hidden bg-black px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-24"
+    >
+      <div className="bg-grid absolute inset-0 opacity-35" aria-hidden="true" />
+      <div className="bg-radial-fade absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <div className="mb-8 inline-flex items-center gap-2 border border-zinc-800 px-4 py-2">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          <span className="font-mono text-xs tracking-wider text-zinc-400">
-            // Currently taking on a limited number of projects
-          </span>
-        </div>
-
-        <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight text-zinc-100 sm:text-6xl lg:text-7xl">
-          Speed to Lead for Personal Injury Firms.
-          <br />
-          <span className="text-zinc-500">Never Lose a Case to Slow Response Time.</span>
-        </h1>
-
-        <p className="mx-auto mt-8 max-w-2xl text-balance text-lg leading-relaxed text-zinc-400">
-          William Sanday builds AI intake and response systems for personal injury and legal
-          firms - so the moment a potential client reaches out, they get a reply, not a voicemail.
+        <p className="mb-6 inline-flex items-center gap-2 border border-zinc-800 bg-zinc-950/80 px-4 py-2 font-mono text-xs tracking-wider text-zinc-300">
+          William Sanday Automation Solutions
         </p>
 
-        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <button
-            onClick={scrollToContact}
-            className="group inline-flex w-full items-center justify-center gap-2 bg-zinc-100 px-8 py-4 text-base font-semibold text-black transition-all hover:bg-white hover:shadow-[0_0_32px_rgba(255,255,255,0.2)] sm:w-auto"
+        <h1 className="text-balance text-3xl font-bold leading-[1.12] tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl">
+          Websites and automation systems that help your business win more enquiries.
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg">
+          I build, restructure and improve websites so they turn more visitors into calls,
+          bookings and customers. Once your website is working harder, I can help automate
+          what happens behind the scenes.
+        </p>
+
+        <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <a
+            href="#contact"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-zinc-100 px-7 py-3.5 text-base font-semibold text-black transition-colors hover:bg-white"
           >
-            Chat With the Intake Assistant
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
-          <button
-            onClick={scrollToContact}
-            className="inline-flex w-full items-center justify-center gap-2 border border-zinc-700 px-8 py-4 text-base font-medium text-zinc-200 transition-all hover:border-zinc-500 hover:bg-zinc-900 sm:w-auto"
+            <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
+            Book a free discovery call
+          </a>
+          <a
+            href="#contact"
+            className="group inline-flex min-h-[48px] items-center justify-center gap-2 border border-zinc-700 bg-zinc-950/60 px-7 py-3.5 text-base font-medium text-zinc-100 transition-colors hover:border-zinc-500 hover:bg-zinc-900"
           >
-            <Calendar className="h-5 w-5" />
-            Book a Call
-          </button>
+            <span>Tell me what you need help with</span>
+            <ArrowRight
+              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
         </div>
 
-        <div className="mt-20 flex flex-wrap items-center justify-center gap-8 sm:gap-12 border-t border-zinc-900 pt-8">
-          {[
-            { value: "Speed to Lead", label: "Core Focus" },
-            { value: "PI & Legal", label: "Niche Focus" },
-            { value: "1:1", label: "Direct Access, No Account Managers" },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-2xl font-bold text-zinc-100 sm:text-3xl">
-                {stat.value}
+        <div className="mt-14 grid gap-6 border-t border-zinc-900 pt-8 text-left sm:grid-cols-3 sm:text-center lg:mt-16">
+          {highlights.map((item) => (
+            <div key={item.title} className="border-l border-zinc-800 pl-4 sm:border-l-0 sm:pl-0">
+              <div className="text-base font-semibold text-zinc-100 sm:text-lg">
+                {item.title}
               </div>
-              <div className="mt-1 font-mono text-xs text-zinc-500">
-                {stat.label}
-              </div>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+                {item.detail}
+              </p>
             </div>
           ))}
         </div>

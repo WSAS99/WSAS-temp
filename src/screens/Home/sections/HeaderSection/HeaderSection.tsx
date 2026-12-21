@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Calendar, Menu, X } from "lucide-react";
 
 const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "How It Works", href: "#how-it-works" },
   { label: "About", href: "#about" },
-  { label: "Offerings", href: "#offerings" },
-  { label: "What This Solves", href: "#what-this-solves" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -14,98 +15,105 @@ export const HeaderSection = (): JSX.Element => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
-  };
+  const closeMobileMenu = () => setMobileOpen(false);
 
   return (
     <header
-      className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-black/80 backdrop-blur-md border-b border-zinc-900"
-          : "bg-transparent border-b border-transparent"
+      className={`fixed top-0 left-0 z-50 w-full transition-colors duration-200 ${
+        scrolled || mobileOpen
+          ? "border-b border-zinc-900 bg-black/95 backdrop-blur-md"
+          : "border-b border-transparent bg-black/70 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-zinc-100 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
+      >
+        Skip to content
+      </a>
+
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
         <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="flex flex-col leading-none"
+          href="#home"
+          onClick={closeMobileMenu}
+          className="flex min-w-0 flex-col leading-none"
         >
-          <span className="text-sm font-semibold tracking-[0.2em] text-zinc-100">
+          <span className="truncate text-xs font-semibold tracking-[0.14em] text-zinc-100 sm:text-sm sm:tracking-[0.2em]">
             WILLIAM SANDAY
           </span>
-          <span className="mt-1 font-mono text-[10px] tracking-[0.15em] text-zinc-500">
-            // WS Automation Solutions
+          <span className="mt-1 truncate font-mono text-[10px] tracking-[0.12em] text-zinc-400">
+            Automation Solutions
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.label}
-              onClick={() => handleNavClick(link.href)}
-              className="group font-mono text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+              href={link.href}
+              className="py-2 text-sm text-zinc-300 transition-colors hover:text-white"
             >
-              <span className="text-zinc-600">// </span>
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#contact");
-            }}
-            className="hidden items-center gap-2 bg-zinc-100 px-5 py-2.5 text-sm font-medium text-black transition-all hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.2)] sm:inline-flex"
+            onClick={closeMobileMenu}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap bg-zinc-100 px-3.5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-white sm:px-5 sm:text-sm"
           >
-            <Calendar className="h-4 w-4" />
-            Book Call Now
+            <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Book a Call</span>
           </a>
+
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="text-zinc-300 md:hidden"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center border border-zinc-800 text-zinc-200 transition-colors hover:border-zinc-600 hover:text-white lg:hidden"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
           >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <nav className="border-t border-zinc-900 bg-black px-6 py-4 md:hidden">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              onClick={() => handleNavClick(link.href)}
-              className="block w-full py-3 text-left font-mono text-sm text-zinc-400 transition-colors hover:text-zinc-100"
-            >
-              <span className="text-zinc-600">// </span>
-              {link.label}
-            </button>
-          ))}
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="border-t border-zinc-900 bg-black px-4 pb-6 pt-3 sm:px-6 lg:hidden"
+        >
+          <div className="flex flex-col">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={closeMobileMenu}
+                className="flex min-h-[48px] items-center border-b border-zinc-900/80 text-base text-zinc-200 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
           <a
             href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#contact");
-            }}
-            className="mt-4 flex items-center justify-center gap-2 bg-zinc-100 px-5 py-3 text-sm font-medium text-black"
+            onClick={closeMobileMenu}
+            className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 bg-zinc-100 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
           >
-            <Calendar className="h-4 w-4" />
-            Book Call Now
+            <Calendar className="h-4 w-4" aria-hidden="true" />
+            Book a Call
           </a>
         </nav>
       )}

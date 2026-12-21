@@ -1,11 +1,19 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Home } from "./screens/Home/Home";
-import { OldHome } from "./screens/OldHome/OldHome";
+
+const OldHome = lazy(() =>
+  import("./screens/OldHome/OldHome").then((module) => ({ default: module.OldHome }))
+);
 
 const router = createBrowserRouter([
   {
     path: "/old",
-    element: <OldHome />,
+    element: (
+      <Suspense fallback={<div className="min-h-screen bg-black" />}>
+        <OldHome />
+      </Suspense>
+    ),
   },
   {
     path: "/*",
