@@ -19,8 +19,8 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+679 2383 545",
-    href: "tel:+6792383545",
+    value: "+679 7325 818",
+    href: "tel:+6797325818",
   },
   {
     icon: Globe,

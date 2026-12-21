@@ -122,7 +122,7 @@ export const ContactSection = (): JSX.Element => {
               </a>
 
               <a
-                href="tel:+6792383545"
+                href="tel:+6797325818"
                 className="group flex min-h-[64px] items-center gap-4 bg-black p-4 transition-colors hover:bg-zinc-950"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-zinc-800 group-hover:border-zinc-600">
