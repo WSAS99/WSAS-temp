@@ -133,7 +133,7 @@ export const ContactSection = (): JSX.Element => {
                     Phone
                   </div>
                   <div className="text-sm text-zinc-200 group-hover:text-white">
-                    +679 2383 545
+                    +679 7325 818
                   </div>
                 </div>
               </a>
