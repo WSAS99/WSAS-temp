@@ -44,37 +44,21 @@ export const ContactSection = (): JSX.Element => {
       return;
     }
 
-    if (!isSupabaseConfigured) {
-      console.warn("Supabase credentials not configured. Form submission simulated locally:", {
-        name,
-        email,
-        company,
-        service,
-        message,
+    try {
+      formData.append("access_key", "33bb1a80-4050-4c10-92f9-df985b855a2f");
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
       });
+      if (!res.ok) throw new Error();
       setStatus("success");
       form.reset();
-      return;
-    }
-
-    const { error } = await supabase.from("contact_submissions").insert({
-      name,
-      email,
-      company: company || null,
-      service: service || null,
-      message,
-    });
-
-    if (error) {
+    } catch {
       setStatus("error");
       setErrorMessage(
         "Something went wrong sending your enquiry. Please try again or email william@williamsandayautomation.com directly."
       );
-      return;
     }
-
-    setStatus("success");
-    form.reset();
   };
 
   return (
