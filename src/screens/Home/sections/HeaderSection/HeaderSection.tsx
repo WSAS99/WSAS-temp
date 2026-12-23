@@ -23,11 +23,10 @@ export const HeaderSection = (): JSX.Element => {
 
   return (
     <header
-      className={`fixed top-0 left-0 z-50 w-full transition-colors duration-200 ${
-        scrolled || mobileOpen
+      className={`fixed top-0 left-0 z-50 w-full transition-colors duration-200 ${scrolled || mobileOpen
           ? "border-b border-zinc-900 bg-black/95 backdrop-blur-md"
           : "border-b border-transparent bg-black/70 backdrop-blur-sm"
-      }`}
+        }`}
     >
       <a
         href="#main-content"
@@ -43,7 +42,7 @@ export const HeaderSection = (): JSX.Element => {
           className="flex min-w-0 flex-col leading-none"
         >
           <span className="truncate text-xs font-semibold tracking-[0.14em] text-zinc-100 sm:text-sm sm:tracking-[0.2em]">
-            WILLIAM SANDAY
+            William Sanday
           </span>
           <span className="mt-1 truncate font-mono text-[10px] tracking-[0.12em] text-zinc-400">
             Automation Solutions

@@ -136,7 +136,7 @@ export const ContactSection = (): JSX.Element => {
                   Enquiry sent.
                 </h3>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-300">
-                  Thanks for reaching out. William will review your message and reply
+                  Thanks for reaching out. I will review your message and reply
                   directly. For urgent enquiries, call or email using the details beside
                   this form.
                 </p>

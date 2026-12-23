@@ -10,7 +10,7 @@ const faqs = [
   {
     question: "Can you improve my existing website?",
     answer:
-      "Yes. Website restructuring is a big part of what I do—updating layouts, clarifying what you offer, improving mobile usability, and making it obvious how visitors can call, book, or enquire.",
+      "Yes. Website restructuring is a big part of what I do - updating layouts, clarifying what you offer, improving mobile usability, and making it obvious how visitors can call, book, or enquire.",
   },
   {
     question: "What if I do not know what automation I need?",
@@ -25,22 +25,22 @@ const faqs = [
   {
     question: "Do I need to be in Fiji?",
     answer:
-      "No. While I am based in Fiji, I work remotely with businesses anywhere—everything from discovery calls to website builds and system setups can be handled online.",
+      "No. While I am based in Fiji, I work remotely with businesses worldwide. Everything from discovery calls to website builds and system setups can be handled online.",
   },
   {
     question: "How much does a website project cost?",
     answer:
-      "Project cost depends on what your business needs—whether it is restructuring a few key pages, building a full website from scratch, or connecting booking and CRM workflows. After a short chat about your goals, I give you a clear, fixed scope and quote before any work begins.",
+      "Project cost depends on what your business needs. Whether it is restructuring a few key pages, building a full website from scratch, or connecting booking and CRM workflows. After a short chat about your goals, I give you a clear, fixed scope and quote before any work begins.",
   },
   {
     question: "Can we start with a small project?",
     answer:
-      "Yes. Starting with your website or one specific bottleneck—such as fixing your enquiry flow or connecting a booking calendar—is often the smartest way to begin before adding anything else.",
+      "Yes. Starting with your website or one specific bottleneck, such as fixing your enquiry flow or connecting a booking calendar, is often the smartest way to begin before adding anything else.",
   },
   {
     question: "What happens after the website is finished?",
     answer:
-      "Once your website is live, we review how visitors are using it and whether there are practical ways to save time behind the scenes—such as automated follow-ups, lead tracking, or booking workflows—only if and when they make sense for you.",
+      "Once your website is live, we review how visitors are using it and whether there are practical ways to save time behind the scenes, such as automated follow-ups, lead tracking, or booking workflows, only if and when they make sense for you.",
   },
   {
     question: "Can you help with bookings, forms or CRM systems?",
@@ -97,9 +97,8 @@ export const FaqSection = (): JSX.Element => {
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-zinc-100" : ""
-                      }`}
+                      className={`h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-zinc-100" : ""
+                        }`}
                       aria-hidden="true"
                     />
                   </button>

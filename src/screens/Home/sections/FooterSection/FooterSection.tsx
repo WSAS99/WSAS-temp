@@ -90,7 +90,7 @@ export const FooterSection = (): JSX.Element => {
             © {new Date().getFullYear()} William Sanday Automation Solutions. All rights reserved.
           </p>
           <p className="font-mono text-xs text-zinc-500">
-            Based in Fiji · Working with businesses worldwide
+            Scale without hiring
           </p>
         </div>
       </div>

@@ -58,7 +58,7 @@ export const ServicesSection = (): JSX.Element => {
             Three straightforward ways I can help your business.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-300">
-            Start with the foundation—your website—or connect the enquiry and automation
+            Start with the foundation. Your website. Or connect the enquiry and automation
             systems you need behind it.
           </p>
         </div>

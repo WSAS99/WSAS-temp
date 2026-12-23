@@ -46,7 +46,7 @@ export const HowItWorksSection = (): JSX.Element => {
             A clear four-step process from first call to launch.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-300">
-            No long technical discovery decks or confusing jargon—just a focused path
+            No long technical discovery decks or confusing jargon. Just a focused path
             to getting your website and systems working properly.
           </p>
         </div>

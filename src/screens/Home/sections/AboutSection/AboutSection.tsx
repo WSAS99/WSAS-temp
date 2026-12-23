@@ -3,7 +3,7 @@ import { ArrowRight, Globe, Mail, Phone } from "lucide-react";
 const trustPoints = [
   {
     title: "Direct communication",
-    description: "You work straight with me—no account managers or handoffs.",
+    description: "We work directly with one another to design and implement your tailored solution.",
   },
   {
     title: "Clear process",
@@ -16,10 +16,6 @@ const trustPoints = [
   {
     title: "No unnecessary complexity",
     description: "Tools and pages your team can understand and use easily.",
-  },
-  {
-    title: "Personal involvement",
-    description: "I plan, build, and test every project personally.",
   },
   {
     title: "Focus on business outcomes",
@@ -75,10 +71,10 @@ export const AboutSection = (): JSX.Element => {
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
-              William Sanday Automation Solutions is an independent, founder-led business
+              WS Automation Solutions is an independent, founder-led business
               based in Fiji. Because I am building this practice carefully with each
-              project, your website or system gets my direct attention from our first
-              conversation through to launch—not a junior team or a generic template.
+              project, your website or system gets direct attention from our first
+              conversation through to launch.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">

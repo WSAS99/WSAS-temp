@@ -38,7 +38,7 @@ export const EntryServiceSection = (): JSX.Element => {
 
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
               Every project starts by understanding your business, your audience, and
-              the single action that matters most to your growth—whether that is a new
+              the single action that matters most to your growth, whether that is a new
               build or a practical restructure of your current site.
             </p>
 
