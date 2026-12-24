@@ -186,4 +186,68 @@
       transparent 70%
     );
   }
+
+  /* Precision scroll-reveal utilities */
+  .reveal-base {
+    transition-property: opacity, transform;
+    transition-duration: 550ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-fade-up {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  .reveal-fade {
+    opacity: 0;
+  }
+
+  .reveal-line {
+    opacity: 0.4;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition-duration: 650ms;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+    will-change: auto;
+  }
+
+  .hero-enter {
+    animation: hero-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base,
+  .reveal-fade-up,
+  .reveal-fade,
+  .reveal-line {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-enter {
+    animation: none !important;
+  }
 }

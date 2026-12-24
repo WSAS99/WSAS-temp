@@ -1,4 +1,6 @@
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const steps = [
   {
@@ -52,14 +54,9 @@ export const PathwaySection = (): JSX.Element => {
       className="scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            Growth Pathway
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="Growth Pathway" />
 
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl" delay={60}>
           <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
             Once your website works, we can automate what happens next.
           </h2>
@@ -68,12 +65,14 @@ export const PathwaySection = (): JSX.Element => {
             matters most right now, then add automation step by step as your business
             grows.
           </p>
-        </div>
+        </Reveal>
 
         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {steps.map((item) => (
-            <li
+          {steps.map((item, index) => (
+            <Reveal
               key={item.step}
+              as="li"
+              delay={index * 60}
               className="flex flex-col border border-zinc-900 bg-zinc-950/60 p-5"
             >
               <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
@@ -85,11 +84,11 @@ export const PathwaySection = (): JSX.Element => {
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                 {item.description}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
 
-        <div className="mt-8 border border-zinc-900 bg-zinc-950/40 p-6 sm:p-8">
+        <Reveal delay={120} className="mt-8 border border-zinc-900 bg-zinc-950/40 p-6 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
@@ -118,7 +117,7 @@ export const PathwaySection = (): JSX.Element => {
               />
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

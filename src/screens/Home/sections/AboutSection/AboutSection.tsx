@@ -1,4 +1,6 @@
 import { ArrowRight, Globe, Mail, Phone } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const trustPoints = [
   {
@@ -51,15 +53,10 @@ export const AboutSection = (): JSX.Element => {
       className="scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            About
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="About" />
 
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div>
+          <Reveal delay={60}>
             <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
               Direct, hands-on support built around your business.
             </h2>
@@ -105,9 +102,9 @@ export const AboutSection = (): JSX.Element => {
                 />
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col justify-between gap-6 border border-zinc-900 bg-zinc-950/60 p-6 sm:p-8">
+          <Reveal delay={140} className="flex flex-col justify-between gap-6 border border-zinc-900 bg-zinc-950/60 p-6 sm:p-8">
             <div>
               <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
                 Direct Contact Details
@@ -148,7 +145,7 @@ export const AboutSection = (): JSX.Element => {
                 Based in Fiji · Working with businesses remotely across time zones.
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

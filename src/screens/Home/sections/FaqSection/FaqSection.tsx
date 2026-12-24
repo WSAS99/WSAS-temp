@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const faqs = [
   {
@@ -62,21 +64,18 @@ export const FaqSection = (): JSX.Element => {
       className="scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-4xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            FAQ
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="FAQ" />
 
-        <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
-          Common questions before getting started.
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-zinc-300">
-          Clear answers on how projects work, starting small, and how automation fits in.
-        </p>
+        <Reveal delay={60}>
+          <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
+            Common questions before getting started.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-zinc-300">
+            Clear answers on how projects work, starting small, and how automation fits in.
+          </p>
+        </Reveal>
 
-        <div className="mt-10 divide-y divide-zinc-900 border border-zinc-900 bg-zinc-950/50">
+        <Reveal delay={120} className="mt-10 divide-y divide-zinc-900 border border-zinc-900 bg-zinc-950/50">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             const buttonId = `faq-button-${index}`;
@@ -115,9 +114,9 @@ export const FaqSection = (): JSX.Element => {
               </div>
             );
           })}
-        </div>
+        </Reveal>
 
-        <div className="mt-10">
+        <Reveal className="mt-10" delay={100}>
           <a
             href="#contact"
             className="group inline-flex min-h-[48px] items-center justify-center gap-2 border border-zinc-700 bg-zinc-950 px-6 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-zinc-500 hover:bg-zinc-900"
@@ -128,7 +127,7 @@ export const FaqSection = (): JSX.Element => {
               aria-hidden="true"
             />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

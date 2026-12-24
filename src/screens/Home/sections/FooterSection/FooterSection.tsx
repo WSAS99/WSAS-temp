@@ -1,4 +1,5 @@
 import { Globe, Mail, Phone } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -33,7 +34,7 @@ const contactInfo = [
 export const FooterSection = (): JSX.Element => {
   return (
     <footer className="border-t border-zinc-900 bg-black px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-      <div className="mx-auto max-w-7xl">
+      <Reveal variant="fade" className="mx-auto max-w-7xl">
         <div className="grid gap-10 md:grid-cols-3 lg:gap-12">
           <div className="flex flex-col">
             <div className="flex flex-col leading-none">
@@ -93,7 +94,7 @@ export const FooterSection = (): JSX.Element => {
             Scale without hiring
           </p>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 };

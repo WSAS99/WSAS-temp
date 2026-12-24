@@ -1,4 +1,6 @@
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const problems = [
   {
@@ -52,14 +54,9 @@ export const ProblemSection = (): JSX.Element => {
       className="scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            Common Problems
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="Common Problems" />
 
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl" delay={60}>
           <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
             Your website should do more than look professional.
           </h2>
@@ -67,26 +64,29 @@ export const ProblemSection = (): JSX.Element => {
             Most business websites are built like an online brochure instead of a tool
             that brings in enquiries. Sound familiar?
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {problems.map((problem) => (
-            <div
+          {problems.map((problem, index) => (
+            <Reveal
               key={problem.number}
-              className="border border-zinc-900 bg-zinc-950/60 p-6 transition-colors hover:border-zinc-700"
+              delay={(index % 3) * 65}
+              className="h-full"
             >
-              <div className="font-mono text-xs text-zinc-500">{problem.number}</div>
-              <h3 className="mt-3 text-lg font-semibold text-zinc-100">
-                {problem.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                {problem.description}
-              </p>
-            </div>
+              <div className="h-full border border-zinc-900 bg-zinc-950/60 p-6 transition-colors hover:border-zinc-700">
+                <div className="font-mono text-xs text-zinc-500">{problem.number}</div>
+                <h3 className="mt-3 text-lg font-semibold text-zinc-100">
+                  {problem.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  {problem.description}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-10">
+        <Reveal className="mt-10" delay={100}>
           <a
             href="#contact"
             className="group inline-flex min-h-[48px] items-center justify-center gap-2 border border-zinc-700 bg-zinc-950 px-6 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-zinc-500 hover:bg-zinc-900"
@@ -97,7 +97,7 @@ export const ProblemSection = (): JSX.Element => {
               aria-hidden="true"
             />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

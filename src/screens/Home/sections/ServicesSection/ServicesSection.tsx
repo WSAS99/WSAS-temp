@@ -1,4 +1,6 @@
 import { ArrowRight, Globe, Inbox, Workflow } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const services = [
   {
@@ -46,14 +48,9 @@ export const ServicesSection = (): JSX.Element => {
       className="scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            Services
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="Services" />
 
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl" delay={60}>
           <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
             Three straightforward ways I can help your business.
           </h2>
@@ -61,14 +58,16 @@ export const ServicesSection = (): JSX.Element => {
             Start with the foundation. Your website. Or connect the enquiry and automation
             systems you need behind it.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {services.map((service) => {
+          {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <article
+              <Reveal
                 key={service.number}
+                as="article"
+                delay={index * 70}
                 className="flex flex-col border border-zinc-900 bg-zinc-950/60 p-6 sm:p-8"
               >
                 <div className="mb-6 flex items-center justify-between">
@@ -98,12 +97,12 @@ export const ServicesSection = (): JSX.Element => {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </Reveal>
             );
           })}
         </div>
 
-        <div className="mt-10">
+        <Reveal className="mt-10" delay={100}>
           <a
             href="#contact"
             className="group inline-flex min-h-[48px] items-center justify-center gap-2 bg-zinc-100 px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white"
@@ -114,7 +113,7 @@ export const ServicesSection = (): JSX.Element => {
               aria-hidden="true"
             />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

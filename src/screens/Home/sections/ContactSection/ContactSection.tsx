@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const helpOptions = [
   "New website",
@@ -79,15 +81,10 @@ export const ContactSection = (): JSX.Element => {
       <div className="bg-radial-fade absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            Contact
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="Contact" />
 
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <div className="flex flex-col justify-center">
+          <Reveal delay={60} className="flex flex-col justify-center">
             <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
               Let’s improve the way your business gets enquiries.
             </h2>
@@ -131,9 +128,9 @@ export const ContactSection = (): JSX.Element => {
                 </div>
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="border border-zinc-800 bg-zinc-950/70 p-6 sm:p-8 lg:p-10">
+          <Reveal delay={140} className="border border-zinc-800 bg-zinc-950/70 p-6 sm:p-8 lg:p-10">
             {status === "success" ? (
               <div
                 role="status"
@@ -286,7 +283,7 @@ export const ContactSection = (): JSX.Element => {
                 </button>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

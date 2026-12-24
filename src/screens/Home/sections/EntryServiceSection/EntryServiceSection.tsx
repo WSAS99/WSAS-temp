@@ -1,4 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
+import { Reveal } from "../../../../components/motion/Reveal";
+import { SectionEyebrow } from "../../../../components/motion/SectionEyebrow";
 
 const primaryGoals = [
   "Generate enquiries",
@@ -17,15 +19,10 @@ export const EntryServiceSection = (): JSX.Element => {
       className="scroll-mt-20 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center gap-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-            Primary Offer
-          </span>
-          <div className="h-px flex-1 bg-zinc-900" />
-        </div>
+        <SectionEyebrow label="Primary Offer" />
 
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-16">
-          <div>
+          <Reveal delay={60}>
             <h2 className="text-balance text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl lg:text-4xl">
               Start with a website built around your business goal.
             </h2>
@@ -54,9 +51,9 @@ export const EntryServiceSection = (): JSX.Element => {
                 />
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="border border-zinc-800 bg-zinc-950/70 p-6 sm:p-8">
+          <Reveal delay={140} className="border border-zinc-800 bg-zinc-950/70 p-6 sm:p-8">
             <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
               Built around the action your business needs
             </h3>
@@ -73,7 +70,7 @@ export const EntryServiceSection = (): JSX.Element => {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
