@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from "lucide-react";
-import { isSupabaseConfigured, supabase } from "../../../../lib/supabase";
 
 const helpOptions = [
   "New website",
@@ -44,13 +43,23 @@ export const ContactSection = (): JSX.Element => {
       return;
     }
 
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus("error");
+      setErrorMessage(
+        "The contact form is not configured yet. Please email william@williamsandayautomation.com directly."
+      );
+      return;
+    }
+
     try {
-      formData.append("access_key", "33bb1a80-4050-4c10-92f9-df985b855a2f");
+      formData.append("access_key", accessKey);
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: formData,
       });
-      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error();
       setStatus("success");
       form.reset();
     } catch {
